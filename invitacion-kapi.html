@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Kapi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --plum-deep: #1A0C14;
+    --gold: #C9A16A;
+    --blush: #E7B8B0;
+    --cream: #F6ECE1;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html,body{
+    height:100%;
+    background: var(--plum-deep);
+    font-family:'Jost', sans-serif;
+    overflow-x:hidden;
+  }
+  body{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:24px;
+    position:relative;
+  }
+
+  .petal{
+    position:fixed;
+    top:-5%;
+    width:14px;
+    height:14px;
+    background: var(--blush);
+    border-radius: 0 60% 0 60%;
+    opacity:0.55;
+    animation: fall linear infinite;
+    pointer-events:none;
+  }
+  @keyframes fall{
+    0%{ transform: translateY(0) rotate(0deg); }
+    100%{ transform: translateY(110vh) rotate(300deg); }
+  }
+
+  .stage{
+    position:relative;
+    width:100%;
+    max-width:420px;
+  }
+
+  .card{
+    position:relative;
+    background: var(--cream);
+    border-radius:10px;
+    padding:48px 34px 40px;
+    text-align:center;
+    box-shadow: 0 40px 80px rgba(0,0,0,0.5);
+    opacity:0;
+    transform: translateY(24px);
+    animation: riseIn 0.9s ease forwards;
+  }
+  @keyframes riseIn{
+    to{ opacity:1; transform: translateY(0); }
+  }
+  .card::before{
+    content:"";
+    position:absolute;
+    top:14px; left:14px; right:14px; bottom:14px;
+    border:1px solid rgba(169,116,60,0.35);
+    border-radius:6px;
+    pointer-events:none;
+  }
+
+  .eyebrow{
+    font-family:'Jost', sans-serif;
+    font-size:11px;
+    letter-spacing:4px;
+    text-transform:uppercase;
+    color:#A9743C;
+    margin-bottom:14px;
+  }
+  .headline{
+    font-family:'Cormorant Garamond', serif;
+    font-weight:500;
+    font-size:32px;
+    color:#3A1D2C;
+    line-height:1.25;
+    margin-bottom:6px;
+  }
+  .headline em{
+    font-style:italic;
+    color:#A9743C;
+  }
+  .sub{
+    font-family:'Cormorant Garamond', serif;
+    font-style:italic;
+    font-size:17px;
+    color:#5C3B44;
+    margin-bottom:28px;
+  }
+
+  .divider{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin: 0 auto 26px;
+    width:60%;
+    color:#A9743C;
+  }
+  .divider .line{ flex:1; height:1px; background: rgba(169,116,60,0.4); }
+  .divider svg{ width:14px; height:14px; flex-shrink:0; }
+
+  .details{
+    display:flex;
+    flex-direction:column;
+    gap:16px;
+    margin-bottom:30px;
+  }
+  .detail-row{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    text-align:left;
+    padding: 0 6px;
+  }
+  .detail-icon{
+    width:38px; height:38px;
+    flex-shrink:0;
+    border-radius:50%;
+    background: rgba(169,116,60,0.12);
+    display:flex; align-items:center; justify-content:center;
+  }
+  .detail-icon svg{ width:18px; height:18px; }
+  .detail-label{
+    font-size:10px;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    color:#A9743C;
+    margin-bottom:2px;
+  }
+  .detail-value{
+    font-family:'Cormorant Garamond', serif;
+    font-size:19px;
+    color:#3A1D2C;
+    font-weight:600;
+  }
+  .detail-value.tbd{
+    font-style:italic;
+    font-weight:400;
+    color:#5C3B44;
+  }
+
+  .rsvp-question{
+    font-family:'Cormorant Garamond', serif;
+    font-style:italic;
+    font-size:18px;
+    color:#3A1D2C;
+    margin-bottom:18px;
+  }
+
+  .btn{
+    font-family:'Jost', sans-serif;
+    font-size:13px;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    background: #3A1D2C;
+    color: var(--cream);
+    border:none;
+    padding:14px 30px;
+    border-radius:30px;
+    cursor:pointer;
+    transition: transform 0.25s ease, background 0.25s ease;
+  }
+  .btn:hover{ background:#4A2536; transform: translateY(-2px); }
+  .btn:active{ transform: translateY(0) scale(0.97); }
+
+  .accepted{
+    display:none;
+    font-family:'Cormorant Garamond', serif;
+    font-style:italic;
+    font-size:19px;
+    color:#A9743C;
+    margin-top:8px;
+  }
+  .accepted.show{ display:block; animation: fadeUp 0.6s ease; }
+  @keyframes fadeUp{
+    from{ opacity:0; transform: translateY(8px); }
+    to{ opacity:1; transform: translateY(0); }
+  }
+
+  @media (max-width:380px){
+    .headline{ font-size:27px; }
+    .card{ padding:40px 22px 30px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="stage">
+  <div class="card" id="card">
+    <p class="eyebrow">Una invitación</p>
+    <h1 class="headline">Para <em>Kapi</em></h1>
+    <p class="sub">porque contigo hasta lo simple se vuelve especial</p>
+
+    <div class="divider">
+      <span class="line"></span>
+      <svg viewBox="0 0 24 24" fill="none"><path d="M12 21s-7.5-4.6-10-9.3C.5 8 2 4.5 5.3 3.7 7.7 3.1 10 4.3 12 6.5c2-2.2 4.3-3.4 6.7-2.8C22 4.5 23.5 8 22 11.7 19.5 16.4 12 21 12 21z" fill="#A9743C"/></svg>
+      <span class="line"></span>
+    </div>
+
+    <div class="details">
+      <div class="detail-row">
+        <div class="detail-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#A9743C" stroke-width="1.6"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>
+        </div>
+        <div>
+          <div class="detail-label">Fecha</div>
+          <div class="detail-value">Sábado 25</div>
+        </div>
+      </div>
+
+      <div class="detail-row">
+        <div class="detail-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#A9743C" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        </div>
+        <div>
+          <div class="detail-label">Hora</div>
+          <div class="detail-value">6:00 pm</div>
+        </div>
+      </div>
+
+      <div class="detail-row">
+        <div class="detail-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#A9743C" stroke-width="1.6"><path d="M12 21s7-6.3 7-11.5A7 7 0 0 0 5 9.5C5 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.3"/></svg>
+        </div>
+        <div>
+          <div class="detail-label">Lugar</div>
+          <div class="detail-value tbd">Sorpresa — te aviso pronto</div>
+        </div>
+      </div>
+    </div>
+
+    <p class="rsvp-question">¿Aceptas esta cita?</p>
+    <button class="btn" id="rsvp">Sí, acepto</button>
+    <p class="accepted" id="accepted">Nos vemos el sábado. Cuenta los días.</p>
+  </div>
+</div>
+
+<script>
+  const colors = ['#E7B8B0','#C9A16A','#F6ECE1'];
+  for(let i=0;i<18;i++){
+    const p = document.createElement('div');
+    p.className = 'petal';
+    p.style.left = Math.random()*100 + 'vw';
+    p.style.background = colors[Math.floor(Math.random()*colors.length)];
+    p.style.animationDuration = (9 + Math.random()*8) + 's';
+    p.style.animationDelay = (Math.random()*10) + 's';
+    p.style.width = p.style.height = (8 + Math.random()*10) + 'px';
+    document.body.appendChild(p);
+  }
+
+  document.getElementById('rsvp').addEventListener('click', () => {
+    document.getElementById('accepted').classList.add('show');
+  });
+</script>
+
+</body>
+</html>
